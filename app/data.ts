@@ -2,13 +2,14 @@ type Project = {
   name: string
   description: string
   link: string
-  video: string
+  tools: string[]
   id: string
 }
 
 type WorkExperience = {
   company: string
   title: string
+  roleDetail: string
   start: string
   end: string
   link: string
@@ -32,60 +33,54 @@ type SocialLink = {
 export const PROJECTS: Project[] = [
   {
     name: 'HandTrackingML1',
-    description:
-      'Hand tracking implementation for Magic Leap 1. TODO: プロジェクト説明を補完',
+    description: 'Hand tracking on Magic Leap One using Unity.',
     link: 'https://github.com/hideki5123/HandTrackingML1',
-    video:
-      'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/newProfileItem/d898be8a-7037-4c71-af0c-8997239b050d.mp4?_a=DATAdtAAZAA0',
+    tools: ['Unity', 'C#'],
     id: 'project1',
   },
   {
     name: 'Test-UIElements',
-    description: 'UI elements testing repository. TODO: プロジェクト説明を補完',
-    link: 'https://github.com/hideki5123/Test-UIElements',
-    video:
-      'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/XSfIvT7BUWbPRXhrbLed/ee6871c9-8400-49d2-8be9-e32675eabf7e.mp4?_a=DATAdtAAZAA0',
+    description: 'Experiments with Unity’s UI Toolkit.',
+    link: 'https://github.com/hideki5123/Test-UIElemetns',
+    tools: ['Unity', 'UI Toolkit'],
     id: 'project2',
   },
   {
     name: 'GitAutoMaker',
-    description: 'Automated Git workflow tool. TODO: プロジェクト説明を補完',
+    description: 'A Windows script that initializes a Git repository and pushes it to GitHub.',
     link: 'https://github.com/hideki5123/GitAutoMaker',
-    video:
-      'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/XSfIvT7BUWbPRXhrbLed/ee6871c9-8400-49d2-8be9-e32675eabf7e.mp4?_a=DATAdtAAZAA0',
+    tools: ['Git', 'Batch'],
     id: 'project3',
   },
   {
     name: 'UnityTemplate',
-    description: 'Unity project template. TODO: プロジェクト説明を補完',
+    description: 'A starting point for new Unity projects.',
     link: 'https://github.com/hideki5123/UnityTemplate',
-    video:
-      'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/XSfIvT7BUWbPRXhrbLed/ee6871c9-8400-49d2-8be9-e32675eabf7e.mp4?_a=DATAdtAAZAA0',
+    tools: ['Unity'],
     id: 'project4',
   },
   {
     name: 'PlayCode',
-    description: 'Code playground application. TODO: プロジェクト説明を補完',
+    description: 'C# examples covering delegates, hashing, and other programming concepts.',
     link: 'https://github.com/hideki5123/PlayCode',
-    video:
-      'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/XSfIvT7BUWbPRXhrbLed/ee6871c9-8400-49d2-8be9-e32675eabf7e.mp4?_a=DATAdtAAZAA0',
+    tools: ['C#'],
     id: 'project5',
   },
   {
     name: 'LookingGlass',
-    description: 'Looking Glass display integration. TODO: プロジェクト説明を補完',
+    description: 'A Unity project for Looking Glass displays using HoloPlay.',
     link: 'https://github.com/hideki5123/LookingGlass',
-    video:
-      'https://res.cloudinary.com/read-cv/video/upload/t_v_b/v1/1/profileItems/W2azTw5BVbMXfj7F53G92hMVIn32/XSfIvT7BUWbPRXhrbLed/ee6871c9-8400-49d2-8be9-e32675eabf7e.mp4?_a=DATAdtAAZAA0',
+    tools: ['Unity', 'HoloPlay'],
     id: 'project6',
   },
 ]
 
 export const WORK_EXPERIENCE: WorkExperience[] = [
   {
-    company: 'TELEXISTENCE Inc.',
-    title: 'Senior VP & Software Engineer',
-    start: '2020',
+    company: 'Telexistence Inc.',
+    title: 'Executive Vice President',
+    roleDetail: 'System and Application Department · Appointed February 2024',
+    start: 'Sep 2020',
     end: 'Present',
     link: 'https://tx-inc.com/',
     id: 'work1',
@@ -94,9 +89,10 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
   },
   {
     company: 'Synamon Inc.',
-    title: 'Virtual Reality Software Engineer',
-    start: '2018',
-    end: '2020',
+    title: 'Software Engineer',
+    roleDetail: 'Enterprise VR development and project management',
+    start: 'Oct 2018',
+    end: 'Sep 2020',
     link: 'https://synamon.com/',
     id: 'work2',
     type: 'Full-time',
@@ -104,9 +100,10 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
   },
   {
     company: 'Toyota Motor Corporation',
-    title: 'Engineer, Prototype Department',
-    start: '2017',
-    end: '2018',
+    title: 'Engineer',
+    roleDetail: 'Virtual prototyping and evaluation of in-vehicle electronics',
+    start: 'Apr 2017',
+    end: 'Sep 2018',
     link: 'https://global.toyota/',
     id: 'work3',
     type: 'Full-time',
@@ -145,7 +142,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
-    label: 'Github',
+    label: 'GitHub',
     link: 'https://github.com/hideki5123',
   },
   {
@@ -157,7 +154,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     link: 'https://www.linkedin.com/in/hideki-koike-01297114b/',
   },
   {
-    label: 'YouTrust',
+    label: 'YOUTRUST',
     link: 'https://youtrust.jp/users/f96ae6618c833b47125ab4ab86fa6472',
   },
 ]
@@ -167,15 +164,16 @@ export const EMAIL = 'hdkkik@gmail.com'
 export const EDUCATION = {
   university: '東京理科大学',
   universityEn: 'Tokyo University of Science',
-  degree: '電気電子情報工学科 学士',
-  degreeEn: 'Bachelor of Electrical, Electronic and Information Engineering',
-  period: '2011 - 2017',
+  degree: '電子応用工学専攻',
+  period: '2015年3月 学士（工学） · 2017年3月 修士（工学）',
 }
 
 export const SKILLS = [
-  { name: 'C#', category: 'language' },
-  { name: 'Unity', category: 'framework' },
-  { name: 'Blazor', category: 'framework' },
-  { name: 'Azure', category: 'cloud' },
-  { name: 'VR/xR', category: 'technology' },
+  { category: 'プログラミング言語', items: ['C#、TypeScript、Python、C++'] },
+  { category: 'フレームワーク・ライブラリ', items: ['.NET、Blazor、React'] },
+  { category: '通信・API', items: ['gRPC、WebSocket、REST API、MQTT'] },
+  { category: 'クラウド基盤', items: ['Azureでテナント移行を担当。ほかにAWSとGCPの利用経験あり'] },
+  { category: '開発ツール', items: ['GitHub、Docker、GitHub Actions、Jenkins、Claude Code、Codex'] },
+  { category: 'XR・ロボティクス', items: ['Unity、Unreal Engine、WebRTC、WebXR', 'ROS、ROS 2'] },
+  { category: '試作・検証用ハードウェア', items: ['NVIDIA Jetson', 'Raspberry Pi'] },
 ]

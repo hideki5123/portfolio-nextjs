@@ -20,10 +20,10 @@ export const metadata: Metadata = {
     canonical: '/'
   },
   title: {
-    default: 'Portfolio',
+    default: 'Hideki Koike · 小池 英貴',
     template: '%s | Portfolio',
   },
-  description: "A portfolio site showcasing Hideki's projects, skills, and experience.",
+  description: "Hideki Koike leads development of applications and cloud services for retail robots at Telexistence.",
   icons: {
     icon: [
       { url: 'https://github.com/hideki5123.png', sizes: '32x32' },

@@ -1,48 +1,13 @@
-# Toyota Motor Corporation | Software Engineer
+## Engineer
 
-**Duration:** April 2015 - May 2019  
-**Location:** Aichi, Japan
+**Toyota Motor Corporation · April 2017 – September 2018**
 
-## Overview
+I started a project that used vehicle design data to build virtual prototypes. To evaluate how easily people could get in and out of a car, I developed an app that measured their movements.
 
-Contributed to next-generation automotive software development at Toyota, focusing on connected car technologies and advanced driver assistance systems (ADAS).
+### Evaluating displays and controls in VR
 
-## Key Responsibilities
+I worked with other engineers to decide which parts of a prototype needed physical hardware and which we could represent with 3D models. I aligned the virtual model with the physical prototype and evaluated how the two looked together. I also checked whether the positions of my hands in VR matched their actual positions in the car.
 
-- **Software Development:** Developed embedded software for vehicle control systems
-- **Safety Systems:** Implemented critical safety features for ADAS
-- **Testing & Validation:** Created comprehensive testing frameworks for automotive software
-- **Standards Compliance:** Ensured compliance with ISO 26262 functional safety standards
+### Vehicle simulation
 
-## Notable Projects
-
-### Connected Car Platform
-Developed cloud-connected infotainment system processing real-time traffic and navigation data for 1M+ vehicles.
-
-### ADAS Development
-Implemented lane departure warning and adaptive cruise control algorithms achieving 99.99% reliability.
-
-### OTA Update System
-Built secure over-the-air update system for vehicle software, reducing service center visits by 30%.
-
-## Technologies
-
-- **Languages:** C, C++, Python, MATLAB
-- **Automotive:** AUTOSAR, CAN, LIN, FlexRay
-- **Tools:** Vector CANoe, dSPACE, Jenkins
-- **Safety:** ISO 26262, MISRA C
-- **Embedded:** QNX, FreeRTOS, Linux
-
-## Achievements
-
-- Received Toyota President's Award for innovation in 2018
-- Led development of patented collision avoidance algorithm
-- Reduced software defect rate by 45% through improved testing
-- Certified as Functional Safety Engineer (ISO 26262)
-
-## Impact
-
-- Contributed to 20% reduction in traffic accidents for equipped vehicles
-- Improved fuel efficiency by 8% through optimized control algorithms
-- Enabled remote diagnostics saving $10M annually in service costs
-- Trained 50+ engineers in functional safety practices
+I developed and tested a vehicle simulator. I also supported tests of new vehicle models in a vehicle network test environment that used real vehicle electronics for hardware-in-the-loop simulation (VN-HILS). I helped other engineering teams [use 3D data and virtual prototypes to evaluate designs](https://www.unrealengine.com/ja/spotlights/toyota-evaluates-vehicle-ergonomics-utilizing-vr-and-unreal-engine).

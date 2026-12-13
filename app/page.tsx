@@ -1,17 +1,7 @@
 'use client'
 import { motion } from 'motion/react'
-import { XIcon } from 'lucide-react'
-import { Spotlight } from '@/components/ui/spotlight'
 import { Magnetic } from '@/components/ui/magnetic'
-import {
-  MorphingDialog,
-  MorphingDialogTrigger,
-  MorphingDialogContent,
-  MorphingDialogClose,
-  MorphingDialogContainer,
-} from '@/components/ui/morphing-dialog'
 import Link from 'next/link'
-import { AnimatedBackground } from '@/components/ui/animated-background'
 import {
   PROJECTS,
   WORK_EXPERIENCE,
@@ -38,56 +28,6 @@ const VARIANTS_SECTION = {
 
 const TRANSITION_SECTION = {
   duration: 0.3,
-}
-
-type ProjectVideoProps = {
-  src: string
-}
-
-function ProjectVideo({ src }: ProjectVideoProps) {
-  return (
-    <MorphingDialog
-      transition={{
-        type: 'spring',
-        bounce: 0,
-        duration: 0.3,
-      }}
-    >
-      <MorphingDialogTrigger>
-        <video
-          src={src}
-          autoPlay
-          loop
-          muted
-          className="aspect-video w-full cursor-zoom-in rounded-lg sm:rounded-xl"
-        />
-      </MorphingDialogTrigger>
-      <MorphingDialogContainer>
-        <MorphingDialogContent className="relative aspect-video rounded-2xl bg-zinc-50 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950 dark:ring-zinc-800/50">
-          <video
-            src={src}
-            autoPlay
-            loop
-            muted
-            className="aspect-video h-[50vh] w-full rounded-xl md:h-[70vh]"
-          />
-        </MorphingDialogContent>
-        <MorphingDialogClose
-          className="fixed top-6 right-6 h-fit w-fit rounded-full bg-white p-1"
-          variants={{
-            initial: { opacity: 0 },
-            animate: {
-              opacity: 1,
-              transition: { delay: 0.3, duration: 0.1 },
-            },
-            exit: { opacity: 0, transition: { duration: 0 } },
-          }}
-        >
-          <XIcon className="h-5 w-5 text-zinc-500" />
-        </MorphingDialogClose>
-      </MorphingDialogContainer>
-    </MorphingDialog>
-  )
 }
 
 function MagneticSocialLink({
@@ -136,11 +76,17 @@ export default function Personal() {
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <div className="flex-1">
-          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-            C#、Unity、Blazor、Azureを活用したVR/xR開発を専門とするソフトウェアエンジニア。
-            現在はTELEXISTENCE Inc.でSenior VPとしてAIロボットのVRオペレーションプラットフォーム開発に従事。
+        <div lang="ja" className="space-y-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
+          <p>
+            TelexistenceのExecutive Vice Presidentとして、店舗向けアプリ、小売店向けロボットの遠隔操作・管理システム、クラウドサービスの開発を統括しています。店舗スタッフの負担を減らし、ロボットを安定して稼働させるために、何を優先して開発するかを決めています。自らも設計・実装やコードレビューを行います。
           </p>
+          <p>
+            これまでに、トヨタ自動車で車両の試作・評価ツールを、Synamonで法人向けVRサービスを開発しました。
+          </p>
+          <div className="flex gap-5 text-sm font-medium underline underline-offset-4">
+            <a href="https://resume.hdkkik.workers.dev/ja/">職務経歴書</a>
+            <a href="https://resume.hdkkik.workers.dev/en/" lang="en">Resume in English</a>
+          </div>
         </div>
       </motion.section>
 
@@ -165,53 +111,28 @@ export default function Personal() {
                 rel="noopener noreferrer"
                 className="block h-full"
               >
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-100 to-zinc-50 p-[2px] transition-all duration-300 hover:shadow-2xl hover:shadow-zinc-200/50 dark:from-zinc-800 dark:to-zinc-900 dark:hover:shadow-zinc-800/50">
+                <div className="relative h-full overflow-hidden rounded-2xl bg-gradient-to-br from-zinc-100 to-zinc-50 p-[2px] transition-all duration-300 hover:shadow-2xl hover:shadow-zinc-200/50 dark:from-zinc-800 dark:to-zinc-900 dark:hover:shadow-zinc-800/50">
                   {/* Animated gradient border */}
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 transition-opacity duration-300 group-hover:opacity-70" />
                   
                   <div className="relative h-full overflow-hidden rounded-[14px] bg-white dark:bg-zinc-950">
-                    {/* Video container with overlay */}
-                    <div className="relative aspect-video overflow-hidden">
-                      <video
-                        src={project.video}
-                        autoPlay
-                        loop
-                        muted
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                      {/* Gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                      
-                      {/* Hover play icon */}
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <div className="rounded-full bg-white/20 p-4 backdrop-blur-sm">
-                          <svg className="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                    
                     {/* Content */}
-                    <div className="p-5 sm:p-6">
+                    <div className="flex h-full flex-col p-5 sm:p-6">
                       <h4 className="mb-2 text-base sm:text-lg font-semibold text-zinc-900 transition-colors duration-200 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
                         {project.name}
                       </h4>
-                      <p className="mb-4 text-sm text-zinc-600 line-clamp-2 dark:text-zinc-400">
+                      <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">
                         {project.description}
                       </p>
                       
-                      {/* Tech stack tags (placeholder - you can add this to data) */}
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        <span className="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
-                          Unity
-                        </span>
-                        <span className="inline-flex items-center rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-medium text-purple-800 dark:bg-purple-900/30 dark:text-purple-400">
-                          C#
-                        </span>
+                      <div className="mt-auto mb-4 flex flex-wrap gap-2">
+                        {project.tools.map(tool => (
+                          <span key={tool} className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                            {tool}
+                          </span>
+                        ))}
                       </div>
-                      
+
                       {/* View project link */}
                       <div className="flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors duration-200 group-hover:text-blue-600 dark:text-zinc-400 dark:group-hover:text-blue-400">
                         <span>View on GitHub</span>
@@ -293,6 +214,9 @@ export default function Personal() {
                         <p className="mt-1 text-sm sm:text-base font-medium text-zinc-600 dark:text-zinc-400">
                           {job.company}
                         </p>
+                        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                          {job.roleDetail}
+                        </p>
                         <div className="mt-2 flex items-center gap-2">
                           <span className="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
                             {job.type || 'Full-time'}
@@ -344,99 +268,17 @@ export default function Personal() {
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <h3 className="mb-6 sm:mb-8 text-lg sm:text-xl font-semibold bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-zinc-100 dark:to-zinc-400 bg-clip-text text-transparent">Skills & Expertise</h3>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILLS.map((skill, index) => {
-            const proficiencyLevels: Record<string, number> = {
-              'C#': 95,
-              'Unity': 90,
-              'Blazor': 85,
-              'Azure': 80,
-              'VR/xR': 92,
-            };
-            const proficiency = proficiencyLevels[skill.name] || 75;
-            const categoryColors: Record<string, string> = {
-              language: 'from-blue-500 to-cyan-500',
-              framework: 'from-purple-500 to-pink-500',
-              cloud: 'from-orange-500 to-red-500',
-              technology: 'from-green-500 to-emerald-500',
-            };
-            const color = categoryColors[skill.category] || 'from-gray-500 to-gray-600';
-            
-            return (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                viewport={{ once: true }}
-                className="group relative overflow-hidden rounded-2xl bg-white p-5 shadow-lg transition-all duration-300 hover:shadow-xl dark:bg-zinc-900"
-              >
-                {/* Background gradient on hover */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${color} opacity-0 transition-opacity duration-300 group-hover:opacity-5`} />
-                
-                {/* Skill header */}
-                <div className="mb-4 flex items-center justify-between">
-                  <div>
-                    <h4 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-                      {skill.name}
-                    </h4>
-                    <p className="text-sm text-zinc-500 dark:text-zinc-500">
-                      {skill.category}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-2xl font-bold bg-gradient-to-r from-zinc-700 to-zinc-900 bg-clip-text text-transparent dark:from-zinc-300 dark:to-zinc-100">
-                      {proficiency}%
-                    </span>
-                  </div>
-                </div>
-                
-                {/* Progress bar container */}
-                <div className="relative h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
-                  {/* Animated progress bar */}
-                  <motion.div
-                    className={`absolute inset-y-0 left-0 rounded-full bg-gradient-to-r ${color}`}
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${proficiency}%` }}
-                    transition={{ delay: index * 0.1 + 0.3, duration: 1, ease: "easeOut" }}
-                    viewport={{ once: true }}
-                  >
-                    {/* Shimmer effect */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_2s_ease-in-out_infinite]" />
-                  </motion.div>
-                </div>
-                
-                {/* Hover effect - floating particles */}
-                <div className="absolute inset-0 pointer-events-none">
-                  <div className="absolute top-2 left-2 h-1 w-1 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-150" />
-                  <div className="absolute bottom-3 right-4 h-1.5 w-1.5 rounded-full bg-gradient-to-r from-pink-400 to-orange-400 opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-150" />
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-        
-        {/* Additional skills tags */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
-          viewport={{ once: true }}
-          className="mt-8"
-        >
-          <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">Additional Technologies:</p>
-          <div className="flex flex-wrap gap-2">
-            {['TypeScript', 'React', 'Next.js', '.NET', 'Docker', 'Kubernetes', 'Git', 'WebRTC'].map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full bg-gradient-to-r from-zinc-100 to-zinc-200 px-3 py-1.5 text-sm font-medium text-zinc-700 transition-all duration-200 hover:from-zinc-200 hover:to-zinc-300 dark:from-zinc-800 dark:to-zinc-700 dark:text-zinc-300 dark:hover:from-zinc-700 dark:hover:to-zinc-600"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </motion.div>
+        <h3 className="mb-6 sm:mb-8 text-lg sm:text-xl font-semibold bg-gradient-to-r from-zinc-900 to-zinc-600 dark:from-zinc-100 dark:to-zinc-400 bg-clip-text text-transparent">Languages &amp; Technologies</h3>
+        <dl lang="ja" className="divide-y divide-zinc-200 dark:divide-zinc-800">
+          {SKILLS.map(({ category, items }) => (
+            <div key={category} className="grid gap-1 py-4 sm:grid-cols-[15rem_1fr] sm:gap-6">
+              <dt className="font-medium">{category}</dt>
+              <dd className="text-zinc-600 dark:text-zinc-400">
+                {items.map(item => <p key={item}>{item}</p>)}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </motion.section>
 
       {/* TODO: ブログ記事を追加 */}
