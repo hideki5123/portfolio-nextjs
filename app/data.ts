@@ -175,5 +175,5 @@ export const SKILLS = [
   { category: 'クラウド基盤', items: ['Azureでテナント移行を担当。ほかにAWSとGCPの利用経験あり'] },
   { category: '開発ツール', items: ['GitHub、Docker、GitHub Actions、Jenkins、Claude Code、Codex'] },
   { category: 'XR・ロボティクス', items: ['Unity、Unreal Engine、WebRTC、WebXR', 'ROS、ROS 2'] },
-  { category: '試作・検証用ハードウェア', items: ['NVIDIA Jetson', 'Raspberry Pi'] },
+  { category: 'エッジデバイス', items: ['NVIDIA Jetson', 'Raspberry Pi'] },
 ]
